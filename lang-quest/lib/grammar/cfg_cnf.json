@@ -1,0 +1,35 @@
+{
+  "S": ["S"],
+  "rules": {
+    "S": [["NP", "VP"], ["S", "CONJ_S"]],
+    "CONJ_S": [["CONJ", "S"]],
+
+    "NP": [["Det", "N"], ["Adj", "N"], ["Det", "AdjN"], ["Pron"], ["ProperN"]],
+    "AdjN": [["Adj", "N"]],
+
+    "VP": [["Vi"], ["Vt", "NP"], ["BE", "NP"], ["BE", "Adj"], ["VP", "PP"], ["NEG", "VPB"]],
+    "VPB": [["Vb"], ["Vb", "NP"]],
+
+    "PP": [["P", "NP"]],
+
+    "NEG": [["DO", "NOT"]],
+
+    "Det": [["a"], ["an"], ["the"]],
+    "Adj": [["big"], ["small"], ["cold"], ["tasty"], ["hungry"], ["thirsty"]],
+    "N": [["water"], ["tea"], ["apple"], ["dog"], ["cat"], ["cup"], ["student"],
+           ["apples"], ["dogs"], ["cats"], ["cups"], ["students"]],
+    "Pron": [["i"], ["you"], ["he"], ["she"], ["it"], ["we"], ["they"]],
+    "ProperN": [["john"], ["mary"]],
+    "CONJ": [["and"]],
+
+    "Vi": [["sleep"], ["run"], ["arrive"]],
+    "Vt": [["like"], ["likes"], ["want"], ["wants"], ["need"], ["needs"], ["drink"], ["drinks"]],
+    "Vb": [["like"], ["want"], ["need"], ["drink"]],
+
+    "BE": [["am"], ["is"], ["are"], ["was"], ["were"]],
+    "DO": [["do"], ["does"]],
+    "NOT": [["not"], ["n't"]],
+
+    "P": [["in"], ["on"], ["at"], ["with"]]
+  }
+}

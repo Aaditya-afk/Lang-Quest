@@ -1,0 +1,59 @@
+{
+  "recording:start": {
+    "motion": {
+      "micRing": { "animate": { "scale": [1, 1.1, 1], "opacity": [0.9, 1, 0.9] }, "transition": { "duration": 1.2, "repeat": -1 } },
+      "avatarBreath": { "animate": { "scale": [1, 1.02, 1] }, "transition": { "duration": 3, "repeat": -1 } },
+      "waveform": { "class": "ring-2 ring-cyan-400/60 shadow-glow-cyan" }
+    },
+    "sound": { "file": "/sounds/record_start.mp3", "volume": 0.7 }
+  },
+  "recording:stop": {
+    "motion": {
+      "micRing": { "animate": { "scale": 1, "opacity": 1 }, "transition": { "duration": 0.2 } },
+      "avatarBreath": { "animate": { "scale": 1 }, "transition": { "duration": 0.2 } },
+      "waveform": { "class": "ring-0 shadow-none" }
+    },
+    "sound": { "file": "/sounds/record_stop.mp3", "volume": 0.7 }
+  },
+  "word:correct": {
+    "motion": {
+      "token": { "initial": { "scale": 0.9 }, "animate": { "scale": [1, 1.2, 1], "color": ["#16a34a", "#22c55e", "#16a34a"] }, "transition": { "duration": 0.4 } },
+      "xp": { "initial": { "opacity": 0, "y": 6 }, "animate": { "opacity": [0, 1, 0], "y": [-6, -12, -16] }, "transition": { "duration": 0.8 } }
+    },
+    "sound": { "file": "/sounds/chime.mp3", "volume": 0.8 }
+  },
+  "word:mistake": {
+    "motion": {
+      "token": { "animate": { "x": [0, -6, 6, -4, 4, 0] }, "transition": { "duration": 0.45 } },
+      "ripple": { "class": "ring-2 ring-red-500/50 animate-ping" }
+    },
+    "sound": { "file": "/sounds/buzz.mp3", "volume": 0.5 }
+  },
+  "sentence:perfect": {
+    "motion": {
+      "confetti": { "class": "confetti-burst", "animate": { "opacity": [0, 1, 0] }, "transition": { "duration": 1.2 } },
+      "combo": { "class": "combo-stream", "animate": { "scale": [1, 1.1, 1] }, "transition": { "duration": 0.6, "repeat": 3 } },
+      "xp": { "initial": { "opacity": 0, "scale": 0.9 }, "animate": { "opacity": [0, 1], "scale": [0.9, 1.15, 1] }, "transition": { "duration": 0.8 } }
+    },
+    "sound": { "file": "/sounds/confetti_pop.mp3", "volume": 0.9 }
+  },
+  "score:update": {
+    "motion": {
+      "meter": { "animate": { "value": "spring" }, "spring": { "type": "spring", "stiffness": 120, "damping": 18 } },
+      "color": { ">80": "from-emerald-400 to-green-600", "60-80": "from-amber-400 to-orange-600", "<60": "from-rose-400 to-red-600" }
+    },
+    "sound": null
+  },
+  "sounds": {
+    "chime": "/sounds/chime.mp3",
+    "buzz": "/sounds/buzz.mp3",
+    "record_start": "/sounds/record_start.mp3",
+    "record_stop": "/sounds/record_stop.mp3",
+    "confetti_pop": "/sounds/confetti_pop.mp3"
+  },
+  "usage": {
+    "play": "new Audio(file).play()",
+    "framer": "<motion.div animate={...} transition={...} />",
+    "tailwind": "apply classes to token/waveform/meter"
+  }
+}

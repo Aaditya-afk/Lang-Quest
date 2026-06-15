@@ -1,0 +1,57 @@
+{
+  "id": "room_cafe_a1",
+  "title": "Café — Order Basics",
+  "scene": {
+    "setting": "A cozy café with ambient jazz. The barista smiles, ready to take your order.",
+    "npc": {
+      "name": "Elena",
+      "avatar": "barista_01"
+    }
+  },
+  "xp": { "base": 10, "bonus": { "streak": 5, "speed": 5 } },
+  "badges": ["First Order", "No Repeats", "Perfect Parse"],
+  "dfa_micro_checkers": [
+    { "id": "repetition", "description": "No token repeats 3+ times consecutively" },
+    { "id": "be_verb_agreement", "description": "Pronoun + be-verb agreement" },
+    { "id": "det_noun_pattern", "description": "Optional determiner followed by noun" }
+  ],
+  "cfg_cnf": {
+    "start": "S",
+    "unary": {
+      "PRON": ["i", "you", "he", "she", "it", "we", "they"],
+      "DET": ["a", "an", "the"],
+      "N": ["coffee", "water", "sandwich"],
+      "BE": ["am", "are", "is"],
+      "V": ["want"],
+      "P": ["to"]
+    },
+    "binary": {
+      "S": [["NP", "VP"]],
+      "NP": [["DET", "N"]],
+      "VP": [["V", "NP"], ["BE", "N"]]
+    },
+    "unit": {
+      "NP": ["PRON"]
+    }
+  },
+  "dialogs": [
+    {
+      "id": "order_001",
+      "npc_prompt": "Welcome! What would you like?",
+      "examples": [
+        { "target": "i want a coffee", "hint": "Use 'I want a ...'" },
+        { "target": "i want water", "hint": "Determiner optional for mass nouns" }
+      ],
+      "explain": "Subject NP followed by VP: V want + NP (DET N)."
+    },
+    {
+      "id": "confirm_002",
+      "npc_prompt": "Great. Anything else?",
+      "examples": [
+        { "target": "no", "hint": "Short answers allowed (bypasses CFG)" },
+        { "target": "that is all", "hint": "Pronoun + BE + N (simple)" }
+      ],
+      "explain": "Be-verb agreement applies to pronoun subjects."
+    }
+  ]
+}

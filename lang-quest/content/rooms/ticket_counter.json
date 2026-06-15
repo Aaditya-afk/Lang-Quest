@@ -1,0 +1,52 @@
+{
+  "id": "room_ticket_a1",
+  "title": "Ticket Counter — Buying & Confirming",
+  "scene": {
+    "setting": "Busy ticket counter with queues. A clerk waits behind the glass window.",
+    "npc": { "name": "Mr. Chen", "avatar": "clerk_01" }
+  },
+  "xp": { "base": 14, "bonus": { "streak": 5, "speed": 6 } },
+  "badges": ["Right on Track", "Polite Buyer", "Perfect Parse"],
+  "dfa_micro_checkers": [
+    { "id": "repetition", "description": "No token repeats 3+ times consecutively" },
+    { "id": "be_verb_agreement", "description": "Pronoun + be-verb agreement" },
+    { "id": "det_noun_pattern", "description": "Optional determiner followed by noun" }
+  ],
+  "cfg_cnf": {
+    "start": "S",
+    "unary": {
+      "PRON": ["i", "you", "he", "she", "it", "we", "they"],
+      "DET": ["a", "an", "the"],
+      "N": ["ticket", "window", "return", "one-way"],
+      "BE": ["am", "are", "is"],
+      "V": ["want", "buy"],
+      "P": ["to"]
+    },
+    "binary": {
+      "S": [["NP", "VP"]],
+      "NP": [["DET", "N"]],
+      "VP": [["V", "NP"], ["BE", "N"]]
+    },
+    "unit": { "NP": ["PRON"] }
+  },
+  "dialogs": [
+    {
+      "id": "buy_001",
+      "npc_prompt": "Hello. What do you need?",
+      "examples": [
+        { "target": "i want a ticket", "hint": "Use 'I want a ...'" },
+        { "target": "i buy a ticket", "hint": "Simple present accepted in this simplified grammar" }
+      ],
+      "explain": "S -> NP VP; VP -> V NP. Use determiner with count nouns like 'ticket'."
+    },
+    {
+      "id": "type_002",
+      "npc_prompt": "One-way or return?",
+      "examples": [
+        { "target": "a return", "hint": "NP -> DET N as short answer" },
+        { "target": "a one-way", "hint": "Hyphenated treated as a single token in lexicon" }
+      ],
+      "explain": "Short NP answers fit NP -> DET N."
+    }
+  ]
+}

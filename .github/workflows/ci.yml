@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: lang-quest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+          cache-dependency-path: 'lang-quest/package-lock.json'
+      - name: Install deps
+        run: npm ci
+      - name: Lint
+        run: npm run lint || true
+      - name: Build
+        run: npm run build
+      - name: Start server
+        run: |
+          npx next start --port 3000 &
+          for i in {1..60}; do
+            if curl -sSf http://localhost:3000 > /dev/null; then echo "Server up"; break; fi
+            sleep 1
+          done
+      - name: Unit tests
+        run: npm run test:unit
+      - name: Install Playwright Browsers
+        run: npx playwright install --with-deps
+      - name: E2E tests
+        env:
+          BASE_URL: http://localhost:3000
+        run: npm run test:e2e

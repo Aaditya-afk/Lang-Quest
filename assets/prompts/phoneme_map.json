@@ -1,0 +1,31 @@
+{
+  "phonemeToMorph": {
+    "AA": { "M_open": 0.9, "M_neutral": 0.1 },
+    "AE": { "M_open": 0.9, "M_neutral": 0.1 },
+    "AH": { "M_open": 0.6, "M_neutral": 0.4 },
+    "AO": { "M_open": 0.4, "M_neutral": 0.6 },
+    "EH": { "M_open": 0.7, "M_wide": 0.4 },
+    "IH": { "M_wide": 0.8, "M_neutral": 0.2 },
+    "IY": { "M_wide": 0.9, "M_smile": 0.2 },
+    "OW": { "M_open": 0.3, "M_neutral": 0.7 },
+    "UH": { "M_open": 0.3, "M_neutral": 0.7 },
+    "UW": { "M_open": 0.2, "M_neutral": 0.8 },
+    "F":  { "M_wide": 0.3, "M_neutral": 0.7 },
+    "V":  { "M_wide": 0.3, "M_smile": 0.1 },
+    "M":  { "M_neutral": 1.0 },
+    "B":  { "M_neutral": 1.0 },
+    "P":  { "M_neutral": 1.0 },
+    "S":  { "M_wide": 0.5, "M_neutral": 0.5 },
+    "Z":  { "M_wide": 0.5, "M_neutral": 0.5 },
+    "CH": { "M_wide": 0.6, "M_neutral": 0.4 },
+    "JH": { "M_wide": 0.6, "M_smile": 0.2 },
+    "R":  { "M_neutral": 1.0 },
+    "L":  { "M_wide": 0.3, "M_neutral": 0.7 },
+    "N":  { "M_neutral": 1.0 },
+    "T":  { "M_neutral": 1.0 },
+    "D":  { "M_neutral": 1.0 },
+    "K":  { "M_neutral": 1.0 },
+    "G":  { "M_neutral": 1.0 }
+  },
+  "notes": "Weights are illustrative; tune per TTS/ASR alignment. Use smoothing over ~80–120ms windows."
+}
